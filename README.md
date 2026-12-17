@@ -1,59 +1,67 @@
-# 🌳 Família Naves — Genealogia Brasileira
+# Família Naves
 
-Atlas genealógico da Família Naves: da geração inicial da pesquisa às treze gerações disponíveis, incluindo os descendentes atuais na linhagem de Anésia. Reúne a árvore por núcleos familiares, a compilação histórica em revisão e o mapa ilustrativo das migrações.
+<p align="center">
+  <img src="favicon.svg" width="128" alt="Família Naves icon">
+</p>
 
-🔗 **[familia-naves.vercel.app](https://familia-naves.vercel.app)** 
+<p align="center">
+  A static genealogical atlas of the Naves family: a family tree by family nucleus, a
+  historical compilation under review and an illustrative migration map, with no build step.
+</p>
 
----
+The atlas covers the thirteen generations available, from the first generation of the
+research to the current descendants in Anésia's line. It brings together the tree by family
+nucleus, the historical compilation under review and the illustrative migration map. Live at
+**[familia-naves.vercel.app](https://familia-naves.vercel.app)**.
 
-## O que tem aqui
+## Highlights
 
-### Árvore Genealógica (`/arvore`)
-- Genealogia centrada em uma pessoa, com pais, relacionamentos e filhos agrupados por filiação
-- As 13 gerações disponíveis são acessíveis por busca e por geração; buscas ignoram acentos
-- Navegação com links individuais e histórico do navegador; a página usa rolagem e zoom nativos
-- Parentescos, cônjuges, relacionamentos anteriores e falecidos identificados
-- Fontes familiares separadas das alegações históricas
-- `/linhagem` usa o mesmo explorador com introdução histórica; `/arvore_naves.html` preserva a leitura detalhada da compilação
-- Sem build, instalação de pacotes ou serviços externos em tempo de execução
+### Family tree (`/arvore`)
 
-### Mapa de Migração (`/mapa`)
-- Rota ilustrativa: **Portugal → São Paulo → Minas Gerais → Goiás**
-- Linha do tempo interativa com contexto histórico por geração
-- Clique nos locais do mapa ou nos itens da timeline para ativar cada etapa
+- Genealogy centered on one person, with parents, relationships and children grouped by
+  parentage.
+- The 13 available generations are reachable by search and by generation; searches ignore
+  accents.
+- Navigation with individual links and browser history; the page uses native scrolling and
+  zoom.
+- Relatives, spouses, previous relationships and deceased people are identified.
+- Family sources are kept apart from historical claims.
+- `/linhagem` uses the same explorer with a historical introduction; `/arvore_naves.html`
+  keeps the detailed reading of the compilation.
+- No build, package installation or external services at runtime.
 
----
+### Migration map (`/mapa`)
 
-## Estrutura do repositório
+- Illustrative route: **Portugal → São Paulo → Minas Gerais → Goiás**.
+- Interactive timeline with historical context for each generation.
+- Click the places on the map or the timeline items to activate each stage.
+
+## Quick start
+
+Run the site locally with the same routes as Vercel by running `python3 serve.py` from the
+repository root and opening port 8000 in the browser. It needs only Python 3, with no package
+installation or build. Use `--port 8001` to choose another port.
+
+## Repository layout
 
 ```
-familia-naves/
-├── index.html        # Página inicial, ramos, encontro e fontes
-├── familia.html      # /arvore: seis ramos de Anésia
-├── arvore_naves.html # /linhagem: compilação histórica em revisão
-├── mapa_migracao_naves.html # /mapa: mapa e linha do tempo
-├── vercel.json       # Configuração de rotas do Vercel
-└── README.md
+index.html                  home page: branches, the family meeting and sources
+familia.html                /arvore and /linhagem: the genealogy explorer
+arvore_naves.html          /arvore_naves.html: the historical compilation under review
+mapa_migracao_naves.html   /mapa: map and timeline
+assets/                    atlas.css and the other styles, scripts and fonts
+scripts/check-site.mjs     browser checks
+serve.py                   local server with the routes declared in vercel.json
+vercel.json                Vercel route configuration
+DESIGN.md                  design direction
 ```
 
----
+## Line of descent in the historical compilation
 
-## Deploy
+This table summarizes the compilation and does not authenticate its links. Divergences in
+identity, dates and places appear on the `/linhagem` page.
 
-Hospedado no **Vercel** com deploy automático a cada push na branch `main`.
-
-Para rodar localmente com as mesmas rotas do Vercel, execute `python3 serve.py`
-na raiz do repositório e abra a porta 8000 no navegador. Requer apenas Python 3;
-sem instalação de pacotes ou build. Use `--port 8001` para escolher outra porta.
-
----
-
-## Linha de descendência na compilação histórica
-
-Esta tabela resume a compilação e não autentica seus vínculos. As divergências
-de identidade, datas e localidades aparecem na página `/linhagem`.
-
-| Geração | Nome | Período | Local |
+| Generation | Name | Period | Place |
 |---------|------|---------|-------|
 | 1ª | João de Almeida Naves + Maria da Silva Leite | c. 1653 | São Paulo, SP |
 | 2ª | Florência da Silva Naves + Domingos Lopes da Silva | c. 1676 | Santana de Parnaíba, SP |
@@ -67,33 +75,42 @@ de identidade, datas e localidades aparecem na página `/linhagem`.
 | 10ª | Gilmar Alves da Silva | 1958 | Quirinópolis, GO |
 | 11ª | Fábio, Brunno e Rodrigo | 1985–1990 | Goiânia/Quirinópolis, GO |
 
----
+## Sources
 
-## Fontes
-
-- Boletim **"Notícias de Naves"** — Goiânia, GO (edições 142, 251, 257)
-- Cartório de Órfãos de Parnaíba — inventário nº 473 (João de Almeida Naves)
-- Lênio Luiz Richa — *"Almeida Naves"*, Genealogia Brasileira, *Os Títulos Perdidos*
+- Newsletter **"Notícias de Naves"**, Goiânia, GO (issues 142, 251, 257)
+- Cartório de Órfãos de Parnaíba, inventory no. 473 (João de Almeida Naves)
+- Lênio Luiz Richa, *"Almeida Naves"*, Genealogia Brasileira, *Os Títulos Perdidos*
 - [Blog do Jales / Editora Naves](https://editoranaves.com.br/)
-- Confirmações familiares recebidas em 11.11.2026; notas locais em `sources/` (pasta ignorada pelo Git). O site apresenta os vínculos fornecidos sem considerar a lista comprovadamente exaustiva.
-
----
-
-## Créditos
-
-**Pesquisa:** Nilson N. Naves  
-**Criação original:** Jales Naves  
-**Editora Naves, 2025**
+- Family confirmations received on 11.11.2026; local notes in `sources/` (a folder ignored by
+  Git). The site presents the links supplied without considering the list provably
+  exhaustive.
 
 ## Interface
 
-The site has its own genealogical atlas identity: cobalt diagrams, warm paper,
-large typography and numbered family chapters. It loads no shared design system.
-Presentation lives in `assets/atlas.css`; typography uses local system fonts.
-Paper is the default, with an optional dark appearance retained across routes.
+The site has its own genealogical atlas identity: cobalt diagrams, warm paper, large
+typography and numbered family chapters. It loads no shared design system. Presentation
+lives in `assets/atlas.css`; typography uses local system fonts. Paper is the default, with
+an optional dark appearance retained across routes. See [DESIGN.md](DESIGN.md).
 
-Browser checks: `node scripts/check-site.mjs` uses an existing Chrome installation
-and Node 22+; no npm packages are needed. Set `CHROME_PATH` if Chrome is elsewhere.
-The check starts an isolated local server and browser profile and cleans both up.
-It exercises family relationships, search, filters, route navigation, themes,
-historical generation navigation, map selection and responsive overflow.
+## Data safety and privacy
+
+The `sources/` folder with the family's local notes is ignored by Git (see `.gitignore`) and
+stays out of the published site.
+
+## Develop and build
+
+There is no build. Browser checks: `node scripts/check-site.mjs` uses an existing Chrome
+installation and Node 22+; no npm packages are needed. Set `CHROME_PATH` if Chrome is
+elsewhere. The check starts an isolated local server and browser profile and cleans both up.
+It exercises family relationships, search, filters, route navigation, themes, historical
+generation navigation, map selection and responsive overflow.
+
+## Releasing
+
+The site is hosted on **Vercel** and deploys automatically on every push to the `main`
+branch. Routes are declared in `vercel.json`.
+
+## License
+
+No license file is included, so all rights are reserved. Research: Nilson N. Naves. Original
+creation: Jales Naves. Editora Naves, 2025.
